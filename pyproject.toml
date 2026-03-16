@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agenta"
+version = "0.1.0"
+description = "DevOps Incident Response Agent with AWS Bedrock AgentCore"
+requires-python = ">=3.10"
+dependencies = [
+    "strands-agents",
+    "strands-agents-tools",
+    "bedrock-agentcore-starter-toolkit",
+    "boto3",
+    "pydantic-settings",
+    "rich",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "moto[cloudwatch,logs,ecs,ec2,iam,lambda,cognitoidp]", "ruff"]
+
+[project.scripts]
+agenta = "agenta.cli:main"

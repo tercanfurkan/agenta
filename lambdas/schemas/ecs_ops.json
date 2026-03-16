@@ -1,0 +1,52 @@
+[
+  {
+    "name": "list_services",
+    "description": "List all ECS services in a cluster with their current status, task counts, and health. Use to get an overview of services in a cluster.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cluster": {
+          "type": "string",
+          "description": "ECS cluster name or ARN."
+        }
+      },
+      "required": ["cluster"]
+    }
+  },
+  {
+    "name": "describe_service",
+    "description": "Get detailed information about a specific ECS service including deployments, events, and task counts. Use to investigate service health issues.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cluster": {
+          "type": "string",
+          "description": "ECS cluster name or ARN."
+        },
+        "service": {
+          "type": "string",
+          "description": "Service name."
+        }
+      },
+      "required": ["cluster", "service"]
+    }
+  },
+  {
+    "name": "restart_service",
+    "description": "Force a new deployment of an ECS service (rolling restart). DESTRUCTIVE: This will restart all tasks in the service. Only use with explicit user confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cluster": {
+          "type": "string",
+          "description": "ECS cluster name or ARN."
+        },
+        "service": {
+          "type": "string",
+          "description": "Service name to restart."
+        }
+      },
+      "required": ["cluster", "service"]
+    }
+  }
+]

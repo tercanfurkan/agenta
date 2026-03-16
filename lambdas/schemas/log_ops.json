@@ -1,0 +1,50 @@
+[
+  {
+    "name": "query_log_insights",
+    "description": "Run a CloudWatch Logs Insights query. Use for analyzing log patterns, counting errors, or finding specific log entries across a time range.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "log_group": {
+          "type": "string",
+          "description": "Log group name to query (e.g., /ecs/my-service, /aws/lambda/my-function)."
+        },
+        "query": {
+          "type": "string",
+          "description": "Logs Insights query string. Example: fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp desc | limit 20"
+        },
+        "hours": {
+          "type": "number",
+          "description": "How many hours of logs to search. Default: 1."
+        }
+      },
+      "required": ["log_group", "query"]
+    }
+  },
+  {
+    "name": "get_recent_log_events",
+    "description": "Get recent log events from a log group with optional pattern filter. Use for tailing logs or finding recent occurrences of specific patterns.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "log_group": {
+          "type": "string",
+          "description": "Log group name to read from."
+        },
+        "filter_pattern": {
+          "type": "string",
+          "description": "CloudWatch filter pattern (e.g., 'ERROR', '\"OutOfMemory\"', '{ $.statusCode = 500 }')."
+        },
+        "hours": {
+          "type": "number",
+          "description": "How many hours back to search. Default: 1."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum events to return. Default: 100."
+        }
+      },
+      "required": ["log_group"]
+    }
+  }
+]
