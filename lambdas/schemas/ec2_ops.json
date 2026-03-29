@@ -1,0 +1,55 @@
+[
+  {
+    "name": "list_instances",
+    "description": "List EC2 instances with optional state and tag filters. Use to find instances and check their current state.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "Filter by instance state: running, stopped, pending, terminated, etc."
+        },
+        "tag_filters": {
+          "type": "array",
+          "description": "Filter by tags.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {"type": "string"},
+              "value": {"type": "string"}
+            },
+            "required": ["key", "value"]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "describe_instance",
+    "description": "Get detailed information about a specific EC2 instance including networking, security groups, tags, and status checks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "description": "EC2 instance ID (e.g., i-0abc123def456)."
+        }
+      },
+      "required": ["instance_id"]
+    }
+  },
+  {
+    "name": "reboot_instance",
+    "description": "Reboot an EC2 instance. DESTRUCTIVE: This will interrupt the instance. Only use with explicit user confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "description": "EC2 instance ID to reboot."
+        }
+      },
+      "required": ["instance_id"]
+    }
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "name": "get_active_alarms",
+    "description": "List all CloudWatch alarms currently in ALARM state. Use when investigating active incidents or checking overall system health.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "Filter by AWS namespace (e.g., AWS/EC2, AWS/ECS, AWS/RDS). Empty for all namespaces."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_alarm_history",
+    "description": "Get recent alarm state changes. Use to understand when an alarm started firing and its history of state transitions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "alarm_name": {
+          "type": "string",
+          "description": "Specific alarm name to check. Empty for all alarms."
+        },
+        "hours": {
+          "type": "number",
+          "description": "How many hours of history to retrieve. Default: 24."
+        },
+        "max_records": {
+          "type": "number",
+          "description": "Maximum number of history records. Default: 50."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_metric_data",
+    "description": "Query CloudWatch metric data points. Use to check CPU utilization, memory usage, request counts, error rates, and other metrics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "AWS namespace (e.g., AWS/EC2, AWS/ECS, AWS/RDS, AWS/ApplicationELB)."
+        },
+        "metric_name": {
+          "type": "string",
+          "description": "Metric name (e.g., CPUUtilization, MemoryUtilization, 5xxCount)."
+        },
+        "period": {
+          "type": "number",
+          "description": "Data point period in seconds. Default: 300."
+        },
+        "hours": {
+          "type": "number",
+          "description": "How many hours of data to retrieve. Default: 1."
+        },
+        "stat": {
+          "type": "string",
+          "description": "Statistic: Average, Sum, Maximum, Minimum, SampleCount. Default: Average."
+        },
+        "dimensions": {
+          "type": "array",
+          "description": "Metric dimensions for filtering.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "value": {"type": "string"}
+            },
+            "required": ["name", "value"]
+          }
+        }
+      },
+      "required": ["namespace", "metric_name"]
+    }
+  }
+]
